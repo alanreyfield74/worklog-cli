@@ -9,6 +9,6 @@ class Worklog : CliktCommand() {
 
 fun main(args: Array<String>) {
     Worklog()
-        .subcommands(StartCommand(), StopCommand())
+        .subcommands(StartCommand(), StopCommand(), ReportCommand())
         .main(args)
 }
