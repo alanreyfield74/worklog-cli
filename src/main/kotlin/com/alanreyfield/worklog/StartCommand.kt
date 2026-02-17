@@ -9,6 +9,10 @@ class StartCommand : CliktCommand(name = "start") {
     override fun run() {
         val storage = Storage.default()
         val sessions = storage.load().toMutableList()
+        if (sessions.any { it.isRunning }) {
+            echo("A session is already running. Stop it first with 'worklog stop'.")
+            return
+        }
         sessions.add(Session(task = task, startEpochSeconds = System.currentTimeMillis() / 1000))
         storage.save(sessions)
         echo("Started tracking '$task'")
