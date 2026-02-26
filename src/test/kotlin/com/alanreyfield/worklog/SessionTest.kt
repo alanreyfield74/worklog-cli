@@ -16,4 +16,10 @@ class SessionTest {
         val session = Session(task = "writing", startEpochSeconds = 1000, endEpochSeconds = 1500)
         assertEquals(500L, session.durationSeconds)
     }
+
+    @Test
+    fun `default tags are empty`() {
+        val session = Session(task = "writing", startEpochSeconds = 1000)
+        assertTrue(session.tags.isEmpty())
+    }
 }
