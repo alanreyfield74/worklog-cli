@@ -7,6 +7,7 @@ data class Session(
     val task: String,
     val startEpochSeconds: Long,
     val endEpochSeconds: Long? = null,
+    val tags: List<String> = emptyList(),
 ) {
     val isRunning: Boolean get() = endEpochSeconds == null
 
