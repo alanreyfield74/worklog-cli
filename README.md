@@ -8,6 +8,8 @@ A tiny command-line time tracker.
 
 ## Usage
 
-    worklog start "writing report"
+    worklog start "writing report" --tags work,urgent
+    worklog tag review
     worklog stop
     worklog report
+    worklog report --tag work
