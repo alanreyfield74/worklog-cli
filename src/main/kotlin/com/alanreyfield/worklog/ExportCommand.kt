@@ -5,6 +5,7 @@ import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.options.required
 import java.io.File
+import java.nio.charset.StandardCharsets
 
 class ExportCommand : CliktCommand(name = "export") {
     private val format by option("--format", help = "Export format: csv or json").default("csv")
@@ -15,7 +16,7 @@ class ExportCommand : CliktCommand(name = "export") {
         val sessions = storage.load()
         val file = File(out)
         when (format) {
-            "csv" -> file.writeText(CsvFormatter.format(sessions))
+            "csv" -> file.writeText(CsvFormatter.format(sessions), StandardCharsets.UTF_8)
             else -> {
                 echo("Unknown format '$format', use csv or json")
                 return
