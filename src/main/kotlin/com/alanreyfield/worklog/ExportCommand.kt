@@ -17,6 +17,7 @@ class ExportCommand : CliktCommand(name = "export") {
         val file = File(out)
         when (format) {
             "csv" -> file.writeText(CsvFormatter.format(sessions), StandardCharsets.UTF_8)
+            "json" -> file.writeText(Storage.jsonText(sessions), StandardCharsets.UTF_8)
             else -> {
                 echo("Unknown format '$format', use csv or json")
                 return
