@@ -25,5 +25,7 @@ class Storage(private val file: File) {
             val home = System.getenv("WORKLOG_HOME") ?: (System.getProperty("user.home") + "/.worklog")
             return Storage(File(home, "sessions.json"))
         }
+
+        fun jsonText(sessions: List<Session>): String = json.encodeToString(sessions)
     }
 }
