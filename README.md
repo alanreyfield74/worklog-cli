@@ -13,3 +13,12 @@ A tiny command-line time tracker.
     worklog stop
     worklog report
     worklog report --tag work
+    worklog export --format csv --out sessions.csv
+
+Sessions are stored in `~/.worklog/sessions.json` by default. Set
+`WORKLOG_HOME` to use a different directory.
+
+## Changelog
+
+- 0.2.0 - tags, CSV/JSON export
+- 0.1.0 - start/stop/report
