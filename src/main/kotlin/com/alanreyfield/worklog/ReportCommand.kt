@@ -20,6 +20,6 @@ class ReportCommand : CliktCommand(name = "report") {
             total += s.durationSeconds
         }
         echo("---")
-        echo("Toatl: ${total}s across ${sessions.size} session(s)")
+        echo("Total: ${total}s across ${sessions.size} session(s)")
     }
 }
