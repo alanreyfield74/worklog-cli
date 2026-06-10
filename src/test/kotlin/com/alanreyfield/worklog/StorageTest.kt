@@ -20,4 +20,13 @@ class StorageTest {
         val loaded = storage.load()
         assertEquals(sessions, loaded)
     }
+
+    @Test
+    fun `loading a missing file returns an empty list`() {
+        val tempFile = File.createTempFile("worklog-test-missing", ".json")
+        tempFile.delete()
+        val storage = Storage(tempFile)
+
+        assertEquals(emptyList(), storage.load())
+    }
 }
